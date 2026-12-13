@@ -218,6 +218,7 @@ end
 ---@return integer? id only if direct=true
 ---@return string? justification
 function request_core(locale, localizable_string, hash, direct)
+	registry.translated[locale] = registry.translated[locale] or {}
 	local loc = registry.translated[locale]
 	if loc[hash] then return nil, "already translated" end
 	registry.requests[locale] = registry.requests[locale] or {}
